@@ -69,5 +69,35 @@ namespace Diakok
                 Kiir();
             }
         }
+
+        private void kivalasztas(object sender, RoutedEventArgs e)
+        {
+            if (DiakDataGrid.SelectedItem is Diak)
+            {
+                var d = DiakDataGrid.SelectedItem as Diak;
+                KeresztnévTextBox.Text = d.név.keresztnév;
+                VezeteknevTextBox.Text = d.név.vezetéknév;
+                TelefonszámTextBox.Text = d.telefonszám;
+                EmailcímTextBox.Text = d.emailcím;
+                ZsebpénzTextBox.Text = d.zsebpénz.ToString();
+                TelefonTipusaComboBox.Text = d.telefonTípus;
+            }
+        }
+
+        private void UpdateDiak_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiakDataGrid.SelectedItem is Diak)
+            {
+                var d = DiakDataGrid.SelectedItem as Diak;
+                d.név.keresztnév = KeresztnévTextBox.Text;
+                d.név.vezetéknév = VezeteknevTextBox.Text;
+                d.telefonszám = TelefonszámTextBox.Text;
+                d.emailcím = EmailcímTextBox.Text;
+                d.zsebpénz = int.Parse(ZsebpénzTextBox.Text);
+                d.telefonTípus = TelefonTipusaComboBox.Text;
+                DiakDataGrid.Items.Refresh();
+                Kiir();
+            }
+        }
     }
 }
