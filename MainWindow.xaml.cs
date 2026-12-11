@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
+using System.Text.Json;
 
 namespace Diakok
 {
@@ -17,6 +18,7 @@ namespace Diakok
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Diak> diakok = new List<Diak>();
         public MainWindow()
         {
             InitializeComponent();
@@ -25,7 +27,16 @@ namespace Diakok
 
         private void Load()
         {
-            string diakstring = File.ReadAllText("diakok.json");
+            try
+            {
+                string diakstring = File.ReadAllText("diakok.json");
+                diakok = JsonSerializer.Deserialize<List<Diak>>(diakstring);
+                DiakDataGrid.ItemsSource = diakok;
+            }
+            catch (Exception e)
+            {
+                MessageBox.Show($"Hiba történt a diákok betöltésekor: {e.Message}");
+            }
         }
     }
 }
