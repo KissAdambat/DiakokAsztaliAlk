@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 
 namespace Diakok
 {
@@ -39,17 +40,34 @@ namespace Diakok
             }
         }
 
+        private void Kiir()
+        {
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string faljba = JsonSerializer.Serialize(diakok, options);
+            File.WriteAllText("diakok.json", faljba);
+        }
         private void AddDiak_Click(object sender, RoutedEventArgs e)
         {
             Diak uj = new Diak(new Nev(KeresztnévTextBox.Text, VezeteknevTextBox.Text), TelefonszámTextBox.Text, EmailcímTextBox.Text, int.Parse(ZsebpénzTextBox.Text), TelefonTipusaComboBox.Text);
             diakok.Add(uj);
             DiakDataGrid.Items.Refresh();
-            var options = new JsonSerializerOptions { 
-                WriteIndented = true,
-                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
-            };
-            string faljba = JsonSerializer.Serialize(diakok, options);
-            File.WriteAllText("diakok.json", faljba);
+            Kiir();
+        }
+
+
+        private void DeleteDiak_Click(object sender, RoutedEventArgs e)
+        {
+            if (DiakDataGrid.SelectedItem is Diak)
+            {
+                var d = DiakDataGrid.SelectedItem as Diak;
+                diakok.Remove(d);
+                DiakDataGrid.Items.Refresh();
+                Kiir();
+            }
         }
     }
 }
