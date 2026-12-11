@@ -25,7 +25,7 @@ namespace Diakok
 
         private void Load()
         {
-            string diakstring = File
+            string diakstring = File.ReadAllText("diakok.json");
         }
     }
 }
