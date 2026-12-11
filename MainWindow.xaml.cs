@@ -44,7 +44,11 @@ namespace Diakok
             Diak uj = new Diak(new Nev(KeresztnévTextBox.Text, VezeteknevTextBox.Text), TelefonszámTextBox.Text, EmailcímTextBox.Text, int.Parse(ZsebpénzTextBox.Text), TelefonTipusaComboBox.Text);
             diakok.Add(uj);
             DiakDataGrid.Items.Refresh();
-            string faljba = JsonSerializer.Serialize(diakok);
+            var options = new JsonSerializerOptions { 
+                WriteIndented = true,
+                Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string faljba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", faljba);
         }
     }
